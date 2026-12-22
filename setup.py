@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Shota Fujii
+# SPDX-License-Identifier: BSD-3-Clause
 from setuptools import find_packages, setup
 
 package_name = 'morse_converter'
@@ -13,9 +15,9 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='shota',
+    maintainer='Shota Fujii',
     maintainer_email='hsnjz05607@yahoo.co.jp',
-    description='TODO: Package description',
+    description='Convert input text to Morse code',
     license='BSD-3-Clause',
     extras_require={
         'test': [
@@ -24,6 +26,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+		'converter = morse_converter.converter:main',
         ],
     },
 )
