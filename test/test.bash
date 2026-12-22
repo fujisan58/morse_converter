@@ -46,6 +46,9 @@ out=$(convert "A?B")
 out=$(convert "SOS")
 [ "$out" = "... --- ..." ] || ng "$LINENO"
 
+out=$(convert "HELLO WORLD")
+[ "$out" = ".... . .-.. .-.. --- / .-- --- .-. .-.. -.." ] || ng "$LINENO"
+
 kill $node
 [ "$res" = 0 ] && echo OK
 exit $res
