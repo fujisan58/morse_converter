@@ -24,6 +24,28 @@
 - 文字の間は半角スペース、単語の間は`/`で区切る
 - 使えない文字が来たときは警告を表示して無視する
 
+### blinker
+
+このノードは、`/morse`トピックから受け取ったモールス信号を点滅信号に変換します。変換した点灯・消灯の状態を`/light`トピックに送信します。
+
+| トピック | 型 | 方向 | 内容 |
+| --- | --- | --- | --- |
+| `/morse` | `std_msgs/msg/String` | サブスクライブ | 変換後のモールス信号 |
+| `/light` | `std_msgs/msg/Bool` | パブリッシュ | 点灯なら`true`、消灯なら`false` |
+
+点滅の長さは次のとおりです。
+
+- `.`は0.2秒、`-`は0.6秒点灯する
+- 文字の間は0.6秒、単語の間は1.4秒消灯する
+
+### viewer
+
+このノードは、`/light`トピックから受け取った点灯・消灯の状態を画面に表示します。点灯時は`●`、消灯時は`○`で表します。
+
+| トピック | 型 | 方向 | 内容 |
+| --- | --- | --- | --- |
+| `/light` | `std_msgs/msg/Bool` | サブスクライブ | 点灯なら`true`、消灯なら`false` |
+
 ## 使い方
 
 端末を3つ使います。
@@ -51,6 +73,26 @@ $ ros2 topic pub --once /text std_msgs/msg/String "data: SOS"
 ```
 data: '... --- ...'
 ---
+```
+
+### 点滅を表示する
+
+`converter`を起動したまま、別の端末で`blinker`を起動します。
+
+```bash
+$ ros2 run morse_converter blinker
+```
+
+さらに別の端末で`viewer`を起動します。
+
+```bash
+$ ros2 run morse_converter viewer
+```
+
+文字を送ると、`viewer`の端末で`●`と`○`が交互に表示され、SOSのモールス信号に合わせて点滅して見えます。
+
+```bash
+$ ros2 topic pub --once /text std_msgs/msg/String "data: SOS"
 ```
 
 ## 動作環境
