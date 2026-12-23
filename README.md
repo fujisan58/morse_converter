@@ -2,9 +2,9 @@
 
 [![test](https://github.com/fujisan58/morse_converter/actions/workflows/test.yml/badge.svg)](https://github.com/fujisan58/morse_converter/actions/workflows/test.yml)
 
-このパッケージは、入力された英字や数字をモールス信号に変換するROS 2パッケージです。変換した信号をトピックに送信します。
+入力された英字や数字をモールス信号に変換するROS 2パッケージです。変換した信号と、それに合わせたライトの点滅をトピックに送信します。
 
-文字列をモールス信号に変換して確認したいときに役立ちます。
+画面や音声を使わずに、ライトの点滅で文字情報を伝えたいときに役立ちます。
 
 ## ノード
 
