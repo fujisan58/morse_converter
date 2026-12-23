@@ -24,6 +24,7 @@ setup(
             'pytest',
         ],
     },
+    entry_points={
         'console_scripts': [
             'converter = morse_converter.converter:main',
             'blinker = morse_converter.blinker:main',
