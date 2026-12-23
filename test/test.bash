@@ -12,7 +12,7 @@ dir=~
 [ "$1" != "" ] && dir="$1"
 cd $dir/ros2_ws
 source /opt/ros/jazzy/setup.bash
-colcon build --packages-select morse_converter
+colcon build --packages-select morse_converter || exit 1
 source install/setup.bash
 
 # ノードを裏で起動する
@@ -48,6 +48,18 @@ out=$(convert "SOS")
 
 out=$(convert "HELLO WORLD")
 [ "$out" = ".... . .-.. .-.. --- / .-- --- .-. .-.. -.." ] || ng "$LINENO"
+
+# 3つのノードをつないで、点滅を確かめる
+timeout 60 ros2 run morse_converter viewer > /tmp/viewer.log 2>&1 &
+viewer=$!
+timeout 60 ros2 run morse_converter blinker 2> /tmp/blinker.log &
+blinker=$!
+sleep 5
+timeout -k 1 10 ros2 topic pub --once -w 1 /text std_msgs/msg/String "data: A" > /dev/null
+sleep 3
+out=$(tr -d '\r' < /tmp/viewer.log)
+[ "$out" = "●○●●●○" ] || ng "$LINENO"
+kill $viewer $blinker
 
 kill $node
 [ "$res" = 0 ] && echo OK
